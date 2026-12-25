@@ -4,23 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisp Keeper / 光灵守夜人</title>
+<meta name="description" content="Wisp Keeper, a game for iPhone. Coming soon. 光灵守夜人，一款 iPhone 游戏，即将推出。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#081223">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<script>
+/* Language: saved choice first, then the browser's language (Chinese or English), else English.
+   Without JavaScript no data-lang is set and both languages are shown. */
+(function () {
+  var KEY = "wisp-keeper-lang";
+  var TITLES = {
+    en: "Wisp Keeper \u2013 coming soon for iPhone",
+    zh: "\u5149\u7075\u5b88\u591c\u4eba \u2013 iPhone \u6e38\u620f\uff0c\u5373\u5c06\u63a8\u51fa"
+  };
+  var root = document.documentElement;
+
+  function saved() {
+    try {
+      var v = window.localStorage.getItem(KEY);
+      if (v === "en" || v === "zh") return v;
+    } catch (e) {}
+    return null;
+  }
+
+  function fromBrowser() {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return l.toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  }
+
+  function apply(lang) {
+    root.setAttribute("data-lang", lang);
+    root.lang = lang === "zh" ? "zh-Hans" : "en";
+    document.title = TITLES[lang];
+    var buttons = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-set-lang") === lang));
+    }
+  }
+
+  apply(saved() || fromBrowser());
+
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(root.getAttribute("data-lang"));
+    var buttons = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        var lang = this.getAttribute("data-set-lang");
+        apply(lang);
+        try { window.localStorage.setItem(KEY, lang); } catch (e) {}
+      });
+    }
+  });
+})();
+</script>
 </head>
-<body>
+<body class="home">
+
+<header class="top">
+  <a class="brand" href="./">
+    <img src="icon.png" width="256" height="256" alt="">
+    <span class="l-en" lang="en">Wisp Keeper</span>
+    <span class="l-zh" lang="zh-Hans">光灵守夜人</span>
+  </a>
+  <div class="lang-switch" role="group" aria-label="Language / 语言">
+    <button type="button" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+    <button type="button" data-set-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+  </div>
+</header>
+
 <main>
-<h1>Wisp Keeper / 光灵守夜人</h1>
-<div class="games">
-<div class="game">
-<img src="icon.png" alt="">
-<div>
-<h2>Wisp Keeper</h2>
-<p>A lighthouse defense game for iPhone. Steer the wisps through glowing gates and hold back the shadows of the night sea.</p>
-<p><a href="support/">Support</a> · <a href="privacy/">Privacy policy</a></p>
-<p>iPhone 灯塔守卫游戏。引导光灵穿过光门，挡住夜海里的暗影。</p>
-<p><a href="support/#zh">支持</a> · <a href="privacy/#zh">隐私政策</a></p>
-</div>
-</div>
-</div>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="status">
+      <span class="badge l-en" lang="en">Coming soon</span>
+      <span class="badge l-zh" lang="zh-Hans">即将推出</span>
+      <span class="platform l-en" lang="en">For iPhone</span>
+      <span class="platform l-zh" lang="zh-Hans">iPhone 游戏</span>
+    </p>
+    <h1 id="title">
+      <span class="l-en" lang="en">Wisp Keeper</span>
+      <span class="l-zh" lang="zh-Hans">光灵守夜人</span>
+    </h1>
+    <p class="tagline l-en" lang="en">Steer a crowd of wisps through golden number gates, grow it, and turn the lighthouse beam on the sea monster.</p>
+    <p class="tagline l-zh" lang="zh-Hans">引导一群光灵穿过金色数字门，让光灵越来越多，再用灯塔光束击中海怪。</p>
+  </div>
+  <figure class="hero-shot">
+    <img class="shot l-en" lang="en" src="images/en/gates.jpg" width="800" height="1731" fetchpriority="high"
+      alt="Game screen: a crowd of small lights, the wisps, in front of two golden number gates marked ×3 and +10.">
+    <img class="shot l-zh" lang="zh-Hans" src="images/zh/gates.jpg" width="800" height="1731"
+      alt="游戏画面：一群小光灵正对着两道金色数字门，分别写着“×3”和“+10”。">
+    <figcaption>
+      <span class="l-en" lang="en">The gate you steer your wisps through changes how many you have: ×3 or +10?</span>
+      <span class="l-zh" lang="zh-Hans">引导光灵穿过哪道门，光灵数量就怎样变化：×3 还是 +10？</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="play" aria-labelledby="play-title">
+  <h2 id="play-title">
+    <span class="l-en" lang="en">On the night sea</span>
+    <span class="l-zh" lang="zh-Hans">夜海之上</span>
+  </h2>
+
+  <article class="feature">
+    <div class="feature-shot">
+      <img class="shot l-en" lang="en" src="images/en/gifts.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="Game screen: a broken lantern has left two lights side by side, Pierce and More crits.">
+      <img class="shot l-zh" lang="zh-Hans" src="images/zh/gifts.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="游戏画面：打破的灯笼留下两盏并排的光，“穿透”和“暴击提升”。">
+    </div>
+    <div class="feature-text">
+      <h3>
+        <span class="l-en" lang="en">Take one light</span>
+        <span class="l-zh" lang="zh-Hans">只选一盏光</span>
+      </h3>
+      <p class="l-en" lang="en">Break a lantern and it leaves two lights side by side, such as Pierce and More crits. You can take only one.</p>
+      <p class="l-zh" lang="zh-Hans">打破灯笼，会留下两盏并排的光，比如“穿透”和“暴击提升”。你只能选一个。</p>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-shot">
+      <img class="shot l-en" lang="en" src="images/en/beam.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="Game screen: in a boss fight, the bright lighthouse beam hits the sea monster.">
+      <img class="shot l-zh" lang="zh-Hans" src="images/zh/beam.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="游戏画面：首领战中，明亮的灯塔光束击中海怪。">
+    </div>
+    <div class="feature-text">
+      <h3>
+        <span class="l-en" lang="en">The lighthouse beam</span>
+        <span class="l-zh" lang="zh-Hans">灯塔光束</span>
+      </h3>
+      <p class="l-en" lang="en">The big moment of a boss fight: the lighthouse beam hits the sea monster.</p>
+      <p class="l-zh" lang="zh-Hans">首领战的高潮：灯塔光束击中海怪。</p>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-shot">
+      <img class="shot l-en" lang="en" src="images/en/storm.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="Game screen from Chapter 2: rain, high waves and a lightning strike beside the crowd of wisps.">
+      <img class="shot l-zh" lang="zh-Hans" src="images/zh/storm.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="第二章游戏画面：大雨、巨浪，一道闪电劈在光灵群旁边。">
+    </div>
+    <div class="feature-text">
+      <h3>
+        <span class="l-en" lang="en">Into the storm</span>
+        <span class="l-zh" lang="zh-Hans">驶入风暴</span>
+      </h3>
+      <p class="l-en" lang="en">Chapter 2 brings the storm: rain, high waves and lightning striking beside your wisps.</p>
+      <p class="l-zh" lang="zh-Hans">第二章是暴风雨：大雨、巨浪，闪电劈在光灵群旁边。</p>
+    </div>
+  </article>
+</section>
+
+<section class="coast" aria-labelledby="coast-title">
+  <h2 id="coast-title">
+    <span class="l-en" lang="en">Along the coast</span>
+    <span class="l-zh" lang="zh-Hans">沿着海岸</span>
+  </h2>
+  <div class="pair">
+    <figure class="card">
+      <img class="shot l-en" lang="en" src="images/en/map.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="Map of the first coast: a path with levels 1 to 10, the stars won so far, and small houses along the shore.">
+      <img class="shot l-zh" lang="zh-Hans" src="images/zh/map.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="第一片海岸的地图：第 1 至 10 关的小路、已获得的星星，以及海边的小屋。">
+      <figcaption>
+        <span class="l-en" lang="en">The map of the first coast: the path with levels 1 to 10, the stars you have won, and houses that light up as you collect stars.</span>
+        <span class="l-zh" lang="zh-Hans">第一片海岸的地图：第 1 至 10 关的小路、已获得的星星，以及随星星增多而亮起的小屋。</span>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <img class="shot l-en" lang="en" src="images/en/result.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="Card after a won level: three stars, the coins earned, and a Light it button for an upgrade.">
+      <img class="shot l-zh" lang="zh-Hans" src="images/zh/result.jpg" width="800" height="1731" loading="lazy" decoding="async"
+        alt="过关后的结算卡：三颗星、获得的金币，以及用来升级的“点亮”按钮。">
+      <figcaption>
+        <span class="l-en" lang="en">After a won level: your stars, the coins you earned, and the Light it button for an upgrade. The number on that button is in-game coins, not money.</span>
+        <span class="l-zh" lang="zh-Hans">过关后的结算卡：星星、获得的金币，以及用来升级的“点亮”按钮。按钮上的数字是游戏内金币，不是真钱。</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="facts-title">
+  <h2 id="facts-title">
+    <span class="l-en" lang="en">The game at a glance</span>
+    <span class="l-zh" lang="zh-Hans">游戏一览</span>
+  </h2>
+  <ul class="l-en" lang="en">
+    <li>For iPhone only.</li>
+    <li>20 levels in two chapters.</li>
+    <li>Levels 1 to 5 are free.</li>
+    <li>One purchase opens the rest: levels 6 to 20, the endless mode and the daily challenge. Levels still open one after another as you play, and the endless mode opens after level 10.</li>
+    <li>The planned price is 3.99 US dollars, paid once, with no subscription. The price in other countries can differ. The App Store shows the exact price.</li>
+    <li>No ads.</li>
+    <li>The game collects no data and needs no account. Apple handles the purchase.</li>
+    <li>It plays offline. Only buying or restoring the purchase, and opening the support and privacy pages, need a connection.</li>
+    <li>In English and Simplified Chinese.</li>
+  </ul>
+  <ul class="l-zh" lang="zh-Hans">
+    <li>只支持 iPhone。</li>
+    <li>共 20 关，分为两章。</li>
+    <li>第 1 至 5 关免费。</li>
+    <li>一次购买即可开放其余内容：第 6 至 20 关、无尽模式和每日挑战。关卡仍需按顺序逐一通过，无尽模式在通过第 10 关后开放。</li>
+    <li>计划价格为 3.99 美元，一次付清，没有订阅。其他国家和地区的价格可能不同，以 App Store 显示为准。</li>
+    <li>没有广告。</li>
+    <li>游戏不收集数据，也不需要账户。购买由 Apple 处理。</li>
+    <li>可以离线游玩。只有购买、恢复购买以及打开支持和隐私页面时需要联网。</li>
+    <li>支持英文和简体中文。</li>
+  </ul>
+</section>
+
+<section class="soon" aria-labelledby="soon-title">
+  <h2 id="soon-title">
+    <span class="l-en" lang="en">Coming soon</span>
+    <span class="l-zh" lang="zh-Hans">即将推出</span>
+  </h2>
+  <p class="l-en" lang="en">Wisp Keeper is not out yet.</p>
+  <p class="l-zh" lang="zh-Hans">光灵守夜人还没有上架。</p>
+</section>
+
 </main>
+
+<footer class="bottom">
+  <nav class="l-en" lang="en" aria-label="Help">
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy policy</a>
+  </nav>
+  <nav class="l-zh" lang="zh-Hans" aria-label="帮助">
+    <a href="support/#zh">支持</a>
+    <a href="privacy/#zh">隐私政策</a>
+  </nav>
+</footer>
+
 </body>
 </html>
