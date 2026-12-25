@@ -80,7 +80,8 @@ html[data-lang] .home .lang-switch { display: flex; }
 .home .feature:last-child { margin-bottom: 0; }
 .home .feature-text { order: -1; max-width: 32em; }
 .home .feature-text p { color: #d3dcec; }
-.home .feature-shot .shot { width: min(100%, 260px); }
+.home .feature-shot { justify-self: stretch; }
+.home .feature-shot .shot { width: min(100%, 260px); margin: 0 auto; }
 
 .home .pair { display: grid; gap: 40px; }
 .home .card { margin: 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
@@ -101,6 +102,13 @@ html:not([data-lang]) .home .facts ul + ul { margin-top: 24px; }
 .home .bottom nav { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
 .home .bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; }
 
+@media (max-width: 400px) {
+  .home .top { gap: 8px; }
+  .home .brand { gap: 8px; font-size: 15px; }
+  .home .brand img { width: 32px; height: 32px; }
+  .home .lang-switch { gap: 4px; }
+  .home .lang-switch button { padding: 0 10px; font-size: 14px; }
+}
 @media (min-width: 640px) {
   .home .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
